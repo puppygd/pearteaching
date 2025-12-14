@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Pear Teaching – Infinite Lessons</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f8fb;
+      padding: 20px;
+    }
+    h1 {
+      color: #2d8659;
+    }
+    select, button {
+      padding: 8px 12px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    .lesson-box {
+      margin-top: 20px;
+      padding: 15px;
+      background: #ffffff;
+      border-left: 4px solid #2d8659;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      max-width: 500px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Pear Teaching – Math Lessons</h1>
+
+<label for="grade">Choose a grade:</label>
+<br>
+<select id="grade">
+  <option value="1">Grade 1</option>
+  <option value="2">Grade 2</option>
+  <option value="3">Grade 3</option>
+  <option value="4">Grade 4</option>
+  <option value="5">Grade 5</option>
+  <option value="6">Grade 6</option>
+  <option value="7">Grade 7</option>
+  <option value="8">Grade 8</option>
+  <option value="9">Algebra</option>
+</select>
+
+<br><br>
+<button onclick="generateLesson()">Generate Lesson</button>
+
+<div id="lesson" class="lesson-box" style="display:none;"></div>
+
+<script>
+  // LESSON POOLS
+  const lessons = {
+    1: [
+      "Counting to 100",
+      "Basic addition (1-digit)",
+      "Basic subtraction (1-digit)",
+      "Understanding shapes",
+      "Comparing numbers (greater/less)"
+    ],
+    2: [
+      "2-digit addition",
+      "2-digit subtraction",
+      "Place value (ones, tens, hundreds)",
+      "Introduction to multiplication",
+      "Even and odd numbers"
+    ],
+    3: [
+      "Multiplication facts",
+      "Division basics",
+      "Fractions (halves, thirds, quarters)",
+      "Area and perimeter",
+      "Number patterns"
+    ],
+    4: [
+      "Long division",
+      "Multiplying 2-digit numbers",
+      "Fractions and mixed numbers",
+      "Decimals (tenths and hundredths)",
+      "Angles and lines"
+    ],
+    5: [
+      "Adding and subtracting fractions",
+      "Multiplying fractions",
+      "Dividing fractions",
+      "Volume and measurement",
+      "Coordinate grids"
+    ],
+    6: [
+      "Ratios and proportions",
+      "Negative numbers",
+      "Intro to algebraic expressions",
+      "Area of triangles",
+      "Unit rates"
+    ],
+    7: [
+      "Solving 1-step equations",
+      "Solving 2-step equations",
+      "Inequalities",
+      "Proportional relationships",
+      "Circle area and circumference"
+    ],
+    8: [
+      "Slope and linear equations",
+      "Systems of equations",
+      "Exponents",
+      "Scientific notation",
+      "Transformations (rotate, reflect, translate)"
+    ],
+    9: [
+      "Solving linear equations",
+      "Graphing lines (slope-intercept form)",
+      "Factoring expressions",
+      "Quadratic equations",
+      "Functions and relations"
+    ]
+  };
+
+  // TRACKERS FOR EACH GRADE
+  const indexes = {};
+
+  function generateLesson() {
+    const grade = document.getElementById("grade").value;
+
+    // Initialize index if not created yet
+    if (!indexes[grade]) {
+      indexes[grade] = 0;
+    }
+
+    const lessonList = lessons[grade];
+
+    // Get lesson and increment index
+    const lesson = lessonList[indexes[grade]];
+
+    // Move to next lesson
+    indexes[grade]++;
+
+    // Loop back to start if at end
+    if (indexes[grade] >= lessonList.length) {
+      indexes[grade] = 0;
+    }
+
+    // Display lesson
+    const box = document.getElementById("lesson");
+    box.style.display = "block";
+    box.textContent = "Lesson: " + lesson;
+  }
+</script>
+
+</body>
+</html>
